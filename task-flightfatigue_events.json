@@ -1,0 +1,35 @@
+{
+  "onset": {
+    "Description": "Onset of the event relative to the first sample of the SNIRF time vector (SNIRF stim onsets minus time[0])",
+    "Units": "s"
+  },
+  "duration": {
+    "Description": "Duration of the event; n/a when the source marks onsets only",
+    "Units": "s"
+  },
+  "trial_type": {
+    "Description": "Condition / stimulus name as stored in the source file (SNIRF stim name, Homer CondNames or condition index, NIRx trigger code)",
+    "Levels": {
+      "b1": "start of experimental block 1",
+      "b10": "start of experimental block 10",
+      "b11": "start of experimental block 11",
+      "b12": "start of experimental block 12",
+      "b13": "start of experimental block 13",
+      "b14": "start of experimental block 14",
+      "b15": "start of experimental block 15",
+      "b16": "start of experimental block 16",
+      "b2": "start of experimental block 2",
+      "b3": "start of experimental block 3",
+      "b4": "start of experimental block 4",
+      "b5": "start of experimental block 5",
+      "b6": "start of experimental block 6",
+      "b7": "start of experimental block 7",
+      "b8": "start of experimental block 8",
+      "b9": "start of experimental block 9",
+      "start": "start of the experiment"
+    }
+  },
+  "value": {
+    "Description": "Stimulus amplitude / marker value as stored in the source file"
+  }
+}

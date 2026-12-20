@@ -1,0 +1,5 @@
+{
+  "NIRSCoordinateSystem": "Other",
+  "NIRSCoordinateUnits": "mm",
+  "NIRSCoordinateSystemDescription": "Optode positions as stored in the NIRS toolbox probe of each source object (probe.optodes_registered, 3-D, mm): the toolbox registration of the authors' montage to its template head (probe anchors at 10-5 positions, e.g. Source-0001 at AFp2), not digitized per participant. The file does not state the coordinate frame, so it is reported as Other; this conversion did not transform the positions."
+}

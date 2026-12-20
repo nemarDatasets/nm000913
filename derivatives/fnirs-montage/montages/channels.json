@@ -1,0 +1,50 @@
+{
+  "x": {
+    "Description": "channel midpoint (mean of source and detector positions), fsaverage MRI x",
+    "Units": "mm"
+  },
+  "y": {
+    "Description": "channel midpoint, fsaverage MRI y",
+    "Units": "mm"
+  },
+  "z": {
+    "Description": "channel midpoint, fsaverage MRI z",
+    "Units": "mm"
+  },
+  "name": {
+    "Description": "MNE-Python channel name built from the SNIRF measurement list: S<source index>_D<detector index> followed by the nominal wavelength (nm) or the chromophore (hbo/hbr/hbt)"
+  },
+  "source": {
+    "Description": "SNIRF source label (S<index> when the file has none)"
+  },
+  "detector": {
+    "Description": "SNIRF detector label (D<index> when the file has none)"
+  },
+  "wavelength_nominal": {
+    "Description": "nominal wavelength of the channel (SNIRF probe/wavelengths)",
+    "Units": "nm"
+  },
+  "chromophore": {
+    "Description": "hbo, hbr or hbt for processed haemoglobin channels (SNIRF dataTypeLabel); n/a otherwise"
+  },
+  "nearest_1005": {
+    "Description": "standard 10-05 position (MNE make_standard_montage(\"standard_1005\"), which MNE 1.13 maps to colin27_1005 in fsaverage MRI coordinates) nearest to the channel midpoint"
+  },
+  "nearest_1005_mm": {
+    "Description": "distance from the channel midpoint to nearest_1005 (the midpoint lies below the scalp, so this is a few mm even for a channel centred on that position)",
+    "Units": "mm"
+  },
+  "sd_distance_mm": {
+    "Description": "source-detector distance in the recording's own coordinates (SNIRF positions times LengthUnit; 2D layout distances when only 2D exists; template distance for T3)",
+    "Units": "mm"
+  },
+  "sd_distance_kind": {
+    "Description": "3D, 2D, template or none: which positions sd_distance_mm comes from"
+  },
+  "short_channel": {
+    "Description": "true when sd_distance_mm < 15 mm; n/a when the distance or the length unit is unknown"
+  },
+  "provenance_tier": {
+    "Description": "how the position was obtained: T1 MNI/Talairach as reported, T2 landmark-defined head frame registered to fsaverage, T3 standard 10-05 label placed at the template position, T4 undocumented-frame 3D fitted heuristically, T5 2D layout projected heuristically, T6 source probe file; \"-heuristic\" marks positions that are not a measured or reported location"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "qc_passed": true,
+  "generated_at": "2026-12-11T02:04:50+00:00",
+  "dataset_id": "nm000913",
+  "dataset_title": "Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement",
+  "modality": "fnirs",
+  "wrapper_class": "BidsFnirs",
+  "tier": "light",
+  "neuralreport_mode": "fnirs_toml_qc",
+  "route_note": "routed stimulus extractor unavailable (SpacyEmbedding requires optional package 'spacy' (not installed in .venv-neuroai)); falling back to metadata+timeline QC",
+  "n_subjects": 31,
+  "n_recordings": 31,
+  "n_recordings_discovered": 31,
+  "recording_hours": 49.786143,
+  "sampling_frequencies_hz": [
+    10.1725
+  ],
+  "channel_counts": {
+    "min": 50,
+    "max": 50,
+    "median": 50.0,
+    "unique": [
+      50
+    ]
+  },
+  "bad_channel_fraction": 0.0,
+  "corrupt_recordings": 0,
+  "all_nan_recordings": 0,
+  "all_flatline_recordings": 0,
+  "neuralreport_verdict": {
+    "study": "BidsFnirs",
+    "task": null,
+    "tier": "light",
+    "event_type": "",
+    "epoch_window": [
+      -0.1,
+      1.0
+    ],
+    "modality": "fnirs",
+    "dataset": {
+      "n_events": 54,
+      "event_types": [
+        "Fnirs",
+        "Stimulus"
+      ]
+    },
+    "qc": {
+      "n_subjects_excluded": null
+    },
+    "analyses": {},
+    "verdict": "no_signal_check",
+    "verdict_reasons": [],
+    "criteria": {
+      "minimum_subjects": 2,
+      "flag_priority": [
+        "fail",
+        "alignment_suspect",
+        "leakage_suspect",
+        "latency_suspect",
+        "no_signal_check"
+      ],
+      "correlation": {
+        "min_effect": 0.01,
+        "leakage_high": 0.2,
+        "alpha": 0.05,
+        "consistency_min": 0.6
+      },
+      "classification": {
+        "min_effect": 0.02,
+        "leakage_high": 0.98,
+        "alpha": 0.05,
+        "consistency_min": 0.6
+      },
+      "encoding": {
+        "degenerate_corr": 0.98,
+        "degenerate_leakage_frac": 0.5
+      },
+      "correlation_leakage_by_modality": {
+        "emg": 0.4,
+        "fast_ep": 0.4,
+        "spikes": 0.4
+      },
+      "peak_latency_bands": {
+        "emg": [
+          0.0,
+          0.2
+        ],
+        "fast_ep": [
+          0.1,
+          0.4
+        ],
+        "fmri": [
+          3.0,
+          8.0
+        ],
+        "fnirs": [
+          5.0,
+          8.0
+        ],
+        "spikes": [
+          0.05,
+          0.24
+        ]
+      },
+      "metric_families": {
+        "correlation": [
+          "corr",
+          "pearsonr",
+          "spearmanr"
+        ],
+        "balanced_accuracy": [
+          "bac",
+          "balancedaccuracy"
+        ]
+      },
+      "neuro_modalities": [
+        {
+          "match": "fmri",
+          "modality": "fmri"
+        },
+        {
+          "match": "fnirs",
+          "modality": "fnirs"
+        },
+        {
+          "match": "nirs",
+          "modality": "fnirs"
+        },
+        {
+          "match": "spikes",
+          "modality": "spikes"
+        },
+        {
+          "match": "emg",
+          "modality": "emg"
+        },
+        {
+          "match": "eeg",
+          "modality": "fast_ep"
+        },
+        {
+          "match": "meg",
+          "modality": "fast_ep"
+        },
+        {
+          "match": "ieeg",
+          "modality": "fast_ep"
+        }
+      ],
+      "verdict_flags": {
+        "alignment_suspect": [
+          "flat",
+          "not_significant",
+          "inconsistent"
+        ],
+        "fail": [
+          "negative"
+        ],
+        "latency_suspect": [
+          "latency_out_of_band"
+        ],
+        "leakage_suspect": [
+          "leakage_suspect"
+        ],
+        "no_signal_check": [
+          "chance_unknown",
+          "insufficient_support"
+        ]
+      },
+      "severity": {
+        "alignment_suspect": 4,
+        "fail": 5,
+        "latency_suspect": 2,
+        "leakage_suspect": 3,
+        "no_signal_check": 0,
+        "ok": 1
+      }
+    },
+    "thresholds": {
+      "flat_eps": 0.01,
+      "leakage_threshold": 0.2,
+      "peak_latency_bands": {
+        "emg": [
+          0.0,
+          0.2
+        ],
+        "fast_ep": [
+          0.1,
+          0.4
+        ],
+        "fmri": [
+          3.0,
+          8.0
+        ],
+        "fnirs": [
+          5.0,
+          8.0
+        ],
+        "spikes": [
+          0.05,
+          0.24
+        ]
+      }
+    },
+    "index": {
+      "study": "BidsFnirs",
+      "task": "Other",
+      "device": "fNIRS",
+      "report": "bidsfnirs/bidsfnirs_light_20261211T020420Z_validation.html",
+      "snapshot_key": "bidsfnirs_light",
+      "figures": {},
+      "primary": null,
+      "primary_kind": null,
+      "spatial": null,
+      "tier": "light",
+      "tier_description": "Light QC cohort (up to 3 subjects)",
+      "tier_query": "subject_index < 3",
+      "projection": null,
+      "task_name": null
+    },
+    "cache_deps": {
+      "top_level": [
+        "schema_version=3,section=connectivity,type=_RenderSectionStep,study={name=BidsFnirs,query=subject_index--3},neuro_extractor={cla...212-70caeae7"
+      ],
+      "branches": [],
+      "owned": {},
+      "cache_root": "6097acbb44cbd63e",
+      "complete": true
+    },
+    "generated_at": "2026-12-11T02:04:20+00:00",
+    "invocation_id": "99a786381a6e43c8bbaa3c703f979afd",
+    "effective_query": "subject_index < 3",
+    "projection": null,
+    "timings": {
+      "schema": 0,
+      "extractors": {},
+      "sections": {
+        "verdict": 0.0003231316804885864,
+        "overview": 0.0008973926305770874,
+        "data_volume": 0.002184942364692688,
+        "study_overview": 12.350038856267929,
+        "sensor3d": 0.00028654932975769043,
+        "events": 0.00869421660900116,
+        "evoked": 5.930662155151367e-06,
+        "decoding": 2.3096799850463867e-06,
+        "drop_grid": 2.8461217880249023e-06,
+        "encoding": 3.516674041748047e-06,
+        "connectivity": 3.546476364135742e-06,
+        "config": 0.43301744759082794,
+        "runtime": 0.00015795230865478516
+      },
+      "slurm_jobs": {},
+      "slurm_queue": {},
+      "subject_compute": {},
+      "extractor_prepare": {},
+      "cluster": null,
+      "mode": "cached",
+      "recorded_at": "2026-12-11T02:04:20+00:00",
+      "context": {
+        "study": "BidsFnirs",
+        "task": null,
+        "tier": "light",
+        "cluster": "inline",
+        "analysis": "77cf1e970aef43f976c35967c7c34b281ebb4adf1d9ff4cf2a113f71960fecb5"
+      },
+      "total_s": 21.66586409509182,
+      "accounted_s": 13.844642102718353,
+      "overhead_s": 7.8212219923734665,
+      "phases": {
+        "events loading (Study.run)": 0.28369390964508057,
+        "events url map": 0.011979922652244568,
+        "figures build": 0.0008381009101867676,
+        "verdict": 0.0002056807279586792,
+        "report + figures": 13.547924488782883
+      },
+      "steps": {}
+    },
+    "single_file_report": "bidsfnirs/bidsfnirs_light_20261211T020420Z_validation.single.html"
+  },
+  "failures": []
+}

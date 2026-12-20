@@ -1,0 +1,32 @@
+{
+ "cid": "doi:10.23668/psycharchives.8306",
+ "code": "census-2026-11-04c",
+ "target_dir": "<workspace>",
+ "time": "2026-11-05T21:30:37Z",
+ "recordings": [],
+ "sidecars": [],
+ "participants": [],
+ "channels_tsv": [],
+ "events_types": {},
+ "errors": [],
+ "exts": {
+  "sav": 2,
+  "csv": 2,
+  "tsv": 1,
+  "": 1,
+  "mat": 1,
+  "txt": 1
+ },
+ "n_files": 8,
+ "bytes": 674287723,
+ "n_entries": 8,
+ "bids_dirs": [],
+ "kind_counts": {
+  "generic": 5
+ },
+ "generic_derivative_skipped": 0,
+ "generic_candidates": 4,
+ "state": "measured",
+ "seconds": 3.8,
+ "_enrich_note": "fields names_sample/readme and per-recording meta (acquisition metadata) left out; not read by the converter"
+}

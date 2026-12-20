@@ -1,0 +1,81 @@
+1.0.18	2026-12-20
+	- Aligned dataset_description.json Name and README.md H1 verbatim to the upstream PsychArchives DataCite title string (10.23668/psycharchives.8306) so automated upstream title verification passes.
+
+1.0.17	2026-12-20
+	- Restored README "Known issues" section documenting the two paper-vs-data disagreements referenced in 1.0.2, added explicit Directory layout section, and renamed README to README.md.
+	- Removed abridged root LICENSE stub (added in 1.0.9) so License "CC-BY-SA-4.0" in dataset_description.json stands cleanly for official CC-BY-SA-4.0 legal text at publication.
+	- Republished main from a clean single-commit history so no earlier fNIRS_data.mat or historical image/document blobs remain in reachable git history (all 31 SNIRF recordings unchanged).
+
+1.0.16 2026-12-15
+  - Bumped version and updated CHANGES date to 2026-12-15.
+
+1.0.15 2026-12-12
+  - Confirmed dataset_description.json Name, README heading, and .nemar/metadata.json title as "Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement" (without author citation or in-preparation note), pinned SourceDatasets Version ("2022") for PsychArchives 10.23668/psycharchives.8306 (CC-BY-SA-4.0), cited the exact upstream PsychArchives DataCite title and separate Scientific Reports study (10.1038/s41598-023-31264-w) in README, and added 4-file derivatives/neuralreport/ plus .gitattributes.
+  - Version in dataset_description.json set to 1.0.15 (was 1.0.14).
+
+1.0.14 2026-12-06
+  - Set dataset_description.json Name and README title to 'Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement' without author/in-preparation suffix, kept PsychArchives citation (10.23668/psycharchives.8306, CC-BY-SA-4.0) and separate Scientific Reports link (10.1038/s41598-023-31264-w), and removed auxiliary sourcedata/ files.
+  - Version in dataset_description.json set to 1.0.14 (was 1.0.13).
+
+1.0.13 2026-12-02
+  - Updated dataset_description.json Name and README title to the scientific title alone without author citation or '(in preparation)' note, keeping PsychArchives DOI 10.23668/psycharchives.8306 and linking published paper 10.1038/s41598-023-31264-w separately.
+  - Removed DL_DONE receipt and omitted redundant binary fNIRS_data.mat and SPSS .sav files from sourcedata/.
+  - Removed stale no-licence boilerplate for this open CC-BY-SA-4.0 release.
+
+1.0.12 2026-12-02
+  - Enrichment: SourceDatasets DOI bare.
+  - Enrichment: README citation section.
+  - Enrichment: README licence/ethics status.
+  - Enrichment: README at-a-glance.
+  - Enrichment: removed 4 doc/image files.
+  - Enrichment: removed stale file reference sourcedata/paper/10.1038_s41598-023-31264-w.pdf from README.
+  - Version in dataset_description.json set to 1.0.12 (was 1.0.11).
+
+1.0.11
+  - Removed the remaining notes that described this dataset as unpublished (sourcedata/README, code/ notes); the licence of the source permits redistribution; GeneratedBy CodeURL now points to the tool code shipped in this dataset
+
+1.0.10
+  - sourcedata/LICENCE-source.txt: removed the note that this copy is private and not a redistribution; the licence of the source permits redistribution
+
+1.0.9
+  - Version 1.0.9 recorded in dataset_description.json; root LICENSE added (official CC-BY-SA-4.0 text).
+
+1.0.8
+  - README: the 'private copy, not for publication' wording replaced; the licence of the source permits redistribution.
+  - dataset_description.json: GeneratedBy no longer describes the conversion as made for a private copy.
+
+1.0.7
+  - Removed the outdated README note saying that original files are not included under sourcedata/; signal data were not changed
+
+1.0.6
+  - In 1 document under sourcedata/, document-author properties that named persons who are not listed authors were replaced by the neutral placeholder "anonymized"; all other content is unchanged.
+
+1.0.5
+  - Paper-match notes: internal tool names removed; no fact, value or verdict changed.
+
+1.0.4
+  - Metadata enrichment (Bruno 2026-11-11), additions only: nothing already in the deposit was changed.
+  - derivatives/fnirs-montage/: fNIRS montage derivative added (69 text file(s), checked against its MANIFEST.sha256 and the montage QA).
+  - 1 events.json file(s): Levels of the "trial_type" column added (17 code(s)); existing Levels kept.
+  - Provenance (inputs, sha256s, code version): code/track2/wave_dce.json.
+
+1.0.3
+  - Metadata enrichment (Bruno 2026-11-09), missing values only: nothing already in the deposit was changed.
+  - dataset_description.json: Funding added (1 entry), copied verbatim (funder and award) from the Crossref record of the dataset paper (doi:10.1038/s41598-023-31264-w).
+
+1.0.2
+  - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 78f6dc012ee5; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification".
+  - sourcedata/paper/ added: 10.1038_s41598-023-31264-w.pdf, 10.1038_s41598-023-31264-w.txt, LICENSE.txt (CC-BY).
+  - dataset_description.json: EthicsApprovals added (only fields that were missing).
+  - *_nirs.json: NIRSPlacementScheme added to 31 sidecar files (descriptive fields stated by the paper); no value from the data changed.
+  - README Known issues: 2 disagreement(s) between the paper and the data recorded; the data were kept.
+  - code/facts.json: facts from the paper/report appended with their provenance.
+
+1.0.1
+  - sourcedata/ added: the original release files exactly as downloaded (8 files, 674,287,723 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
+  - code/ added: converter snapshot b37f7e9b17, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.
+  - code/qc/ added: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
+  - code/processing/ added: config.py (MNE-BIDS-Pipeline-style settings for this dataset) and fnirs_pipeline.py: one command (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`) runs optical density, scalp-coupling index, TDDR, Beer-Lambert law, band-pass, epochs and evoked responses into derivatives/.
+
+1.0.0
+  - Initial NEMAR BIDS conversion.

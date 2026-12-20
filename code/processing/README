@@ -1,0 +1,13 @@
+# code/processing: one-command fNIRS processing
+
+MNE-BIDS-Pipeline (https://mne.tools/mne-bids-pipeline) only processes MEG/EEG (ch_types meg, mag, grad, eeg), so this
+copy carries a config file in the same style (config.py) and a small runner built on MNE / MNE-BIDS:
+
+    pip install mne mne-bids h5py          # optional: mne-nirs for short-channel regression
+    python code/processing/fnirs_pipeline.py --config code/processing/config.py
+
+Steps per recording: read with mne_bids, raw intensity -> optical density, scalp-coupling index (channels below
+sci_threshold marked bad), TDDR motion correction, modified Beer-Lambert law (ppf), optional short-channel regression,
+band-pass l_freq..h_freq, events from events.tsv, epochs (epochs_tmin..epochs_tmax, baseline) and evoked responses.
+Outputs go to derivatives/fnirs-pipeline/ (raw *_proc-haemo_raw.fif, *_epo.fif, *_ave.fif, *_qc.json, summary.json).
+config.py lists this dataset's tasks and event types; edit it (conditions, windows, filters) for a given analysis.

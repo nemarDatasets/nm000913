@@ -1,0 +1,90 @@
+{
+ "reader": "nirstoolbox_mat",
+ "extra_files": [
+  "fNIRS_data.mat"
+ ],
+ "include_regex": "^fNIRS_data\\.mat$",
+ "nirstoolbox": {
+  "var": "raw_MF",
+  "wavelength_kind": "amplitude",
+  "positions": "optodes_registered",
+  "labels": {
+   "sub": {
+    "from": "demographics.subject",
+    "regex": "^(MF\\d+)$"
+   }
+  },
+  "entities": {
+   "sub": "{sub}"
+  }
+ },
+ "task": "flightfatigue",
+ "subjects_expected": 31,
+ "subjects_evidence": "fNIRS_data.mat holds 31 nirs.core.Data objects in variable raw_MF, one per participant (demographics.subject MF22 .. MF53 without MF38, 31 distinct codes, the same 31 codes as the rows of behavioural_subjective.csv); Hamann & Carstengerdes 2023, Sci Rep 13:4738 doi:10.1038/s41598-023-31264-w (Methods, Sample): \"One participant was excluded due to not being enrolled at a university. Therefore, the final sample comprised 31 participants (20 male, 11 female) between 19 and 33 years\"",
+ "sidecar_meta": {
+  "ManufacturerName": "NIRx",
+  "Model": "NIRSport2"
+ },
+ "participants_csv": {
+  "path": "behavioural_subjective.csv",
+  "id_col": "Vpn",
+  "id_regex": "^(MF\\d+)$",
+  "sep": ";",
+  "na_values": [
+   "-99",
+   "-",
+   " "
+  ],
+  "cols": {
+   "Alter": "age",
+   "Geschlecht": "sex",
+   "Hand": "handedness"
+  }
+ },
+ "participants_json": {
+  "age": {
+   "Description": "Age in years (release table behavioural_subjective.csv, column Alter; Codebook.txt: \"Alter - age (in years)\")",
+   "Units": "year"
+  },
+  "sex": {
+   "Description": "Gender as coded in the release table behavioural_subjective.csv (column Geschlecht; Codebook.txt: \"Geschlecht - gender (0 = female, 1 = male, 2 = other)\")",
+   "Levels": {
+    "0": "female",
+    "1": "male",
+    "2": "other"
+   }
+  },
+  "handedness": {
+   "Description": "Handedness as coded in the release table behavioural_subjective.csv (column Hand; Codebook.txt: \"Hand - handedness (0 = left, 1 = right, 2 = both)\")",
+   "Levels": {
+    "0": "left",
+    "1": "right",
+    "2": "both"
+   }
+  }
+ },
+ "participants_note": [
+  "Subject labels are the participant codes of the release (MF22 .. MF53; the same codes as column Vpn of behavioural_subjective.csv and column File of EEG_data.csv).",
+  "age, sex (gender) and handedness are copied from behavioural_subjective.csv (columns Alter, Geschlecht, Hand; coding as in Codebook.txt). Field of study, degree and job (free text), flight and radio experience, sleepiness, mind-wandering, performance and questionnaire scores of that table are not carried.",
+  "Paper (Methods, Sample): students of the Technical University Braunschweig / DLR mailing lists, native German speakers, right-handed, no flying experience; 31 participants (20 male, 11 female) between 19 and 33 years (M = 24.1, SD = 3.4)."
+ ],
+ "table_note": "The release stores the fNIRS recordings as one NIRS Brain AnalyzIR toolbox (nirs-toolbox) MATLAB file, fNIRS_data.mat: variable raw_MF, an array of 31 nirs.core.Data objects (one per participant, the complete raw recording as loaded from the NIRx NIRSport2 export, with the block stimuli added by the authors: code record doi:10.23668/psycharchives.8307, Pipeline_NIRS_AnalyzIR.m: \"%fnirs_data % raw data including stimuli for all conditions\"). Each object holds 50 data columns: 25 source-detector pairs (8 sources, 15 detector indices: detectors 1-7 the long-distance detectors, detectors 8-15 the eight short-distance channels, one per source) x 760 / 850 nm. Each object is one BIDS recording; the participant label is read from the object demographics (subject).",
+ "events_note": "Events are the stimulus objects of each nirs.core.Data element (onset and duration in s as stored by the authors, amplitude 1). Codebook.txt: \"Stimulus - stimuli that mark the beginning of each task block; start: start of the experiment; b1 to b16: start marker for each experimental block (1-16) for analysis\". trial_type keeps the release names: start (duration 1 s as stored) and b1 .. b16 (one block each, stored durations 155-182 s). Paper (Methods): \"It consisted of 16 blocks of approx. three minutes each. In every block, the participants had to execute two parallel tasks of constant difficulty\" (an adapted 1-back task and altitude monitoring) and \"The data was divided into 16 blocks beginning with the first reaction per block\". The authors' GLM used these stimuli as stored (Pipeline_NIRS_AnalyzIR.m).",
+ "not_converted_note": "Not converted: EEG_data.csv / EEG_data.sav (EEG band power per electrode and block: already-computed features, not recordings), behavioural_subjective.csv / .sav except age, gender and handedness (performance, reaction times, ISA / F-ISA and mind-wandering ratings, sleepiness, free-text demographics), Codebook.txt (its fNIRS and demographic coding is quoted in this README), the empty auxiliary dictionary of each object and the head model (probe mesh, 10-20 points) of the NIRS toolbox probe. The object description field (the author's local folder path) is not carried.",
+ "known_gaps": [
+  "Raw continuous-wave intensities as exported from the NIRSport2 (paper: \"The data was down-sampled to 4 Hz, converted from raw voltage to optical density ...\"); the release does not state a unit, values are written unchanged (no negative values; range 0 to 1.81 over the 31 objects)",
+  "Optode positions are the NIRS toolbox registration of the montage to its template head (probe.optodes_registered, 3-D, mm; the probe anchors name the 10-5 positions, e.g. Source-0001 at AFp2): not digitized per participant",
+  "Sampling rate: time vectors step 0.098304 s (10.1725 Hz) in all 31 objects; the paper rounds it to 10 Hz",
+  "EEG was recorded at the same time (LiveAmp-32, 500 Hz) but the release holds only EEG band-power features, so no EEG recording is in this dataset"
+ ],
+ "known_issues": [
+  "sub-MF53 has no b6 stimulus (15 block markers instead of 16; stimulus objects as released)"
+ ],
+ "layout_note": "Source/detector indices are the numbers of the NIRS toolbox probe link table stored in each object (probe.link). Detectors 8-15 are the short-distance detectors: pairs 1-8, 2-9, 3-10, 4-11, 5-12, 6-13, 7-14 and 8-15 are the eight short-distance channels (probe fixeddistances about 7-8 mm; paper: \"a NIRSport2 with eight sources, seven detectors and eight short-distance channels\").",
+ "license": "CC-BY-SA-4.0",
+ "license_evidence": "DataCite doi:10.23668/psycharchives.8306 rightsList: cc-by-sa-4.0 (Creative Commons Attribution-ShareAlike 4.0 International)",
+ "paper_doi": "10.1038/s41598-023-31264-w",
+ "paper_title": "Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement",
+ "coord_description": "Optode positions as stored in the NIRS toolbox probe of each source object (probe.optodes_registered, 3-D, mm): the toolbox registration of the authors' montage to its template head (probe anchors at 10-5 positions, e.g. Source-0001 at AFp2), not digitized per participant. The file does not state the coordinate frame, so it is reported as Other; this conversion did not transform the positions.",
+ "name": "Frontal fNIRS during a 90-min simulated flight for mental fatigue in 31 students (Hamann and Carstengerdes 2023)"
+}

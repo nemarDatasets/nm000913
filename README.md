@@ -1,0 +1,35 @@
+# Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)
+
+## Overview
+
+BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the `31`-participant simulated-flight fNIRS recordings from the PsychArchives data deposit (`https://doi.org/10.23668/psycharchives.8306`, `CC-BY-SA-4.0`), accompanying the published *Scientific Reports* study (`https://doi.org/10.1038/s41598-023-31264-w`).
+
+- **Cohort and recordings (`31` of `31` participants, `31` SNIRF recordings, `49.79` hours):** Converts all `31` participant fNIRS recordings from the upstream `fNIRS_data.mat` (`raw_MF`, `31` `nirs.core.Data` objects acquired on a NIRx NIRSport2 at `10.1725 Hz`, rounded to `10 Hz` in the paper). Each SNIRF file preserves all `50` continuous-wave light-intensity channels (`NIRSCWAMPLITUDE`, `units: n/a`), corresponding to `25` source-detector pairs (`8` sources and `15` detector indices: `17` long-distance pairs across detectors `1–7` plus `8` short-distance pairs across detectors `8–15`) measured at `760.0` nm and `850.0` nm.
+- **Omitted upstream files:** Companion EEG recordings, behavioural/questionnaire tables (`behavioural_subjective.csv`, SPSS `.sav`), and raw MATLAB container files from the upstream PsychArchives deposit are not included in this BIDS-NIRS repository and remain available at `https://doi.org/10.23668/psycharchives.8306`.
+
+## Directory layout
+
+- `sub-MF22/` .. `sub-MF53/` (`31` subjects; `sub-MF38` is absent in the upstream deposit): Each subject directory contains `nirs/` with `*_task-flightfatigue_nirs.snirf`, `*_task-flightfatigue_nirs.json`, `*_task-flightfatigue_channels.tsv`, `*_task-flightfatigue_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
+- `participants.tsv` and `participants.json`: Participant demographics (`age`, `sex`, `handedness`) for all `31` subjects.
+- `task-flightfatigue_events.json`: Event column descriptions and `trial_type` levels (`start` and experimental blocks `b1`–`b16`).
+- `derivatives/fnirs-montage/`: Optode montage tables and QA summaries.
+- `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`31 / 31` recordings loaded, `0` bad channels).
+- `code/`: Conversion scripts, processing pipeline, QC outputs, and provenance (`facts.json`, `summary.json`).
+- `dataset_description.json`, `CHANGES`, `README.md`: Root BIDS metadata.
+
+## Known issues
+
+Two minor discrepancies between the published paper text (`10.1038/s41598-023-31264-w`) and the deposited PsychArchives fNIRS data were identified during verification; the deposited data were preserved verbatim without alteration:
+
+1. **Detector index count:** The paper describes `8` sources, `7` long-distance detectors, and `8` short-distance channels, whereas the deposited data encode `15` detector indices (`1–7` long-distance and `8–15` short-distance, one per source).
+2. **Source-detector pair count:** The paper text refers to `15` long-distance channels (Fig. 4), whereas the deposited data contain `25` source-detector pairs (`17` long-distance pairs plus `8` short-distance pairs = `50` dual-wavelength channels at `760` nm and `850` nm).
+
+## Upstream data citation and published study
+
+- **Upstream PsychArchives dataset (`SourceDatasets`):** Hamann, Anneke (2022). *Dataset for: Hamann, Anneke & Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)* (DataCite registered title string: `Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)`). PsychArchives, Version `2022`, https://doi.org/10.23668/psycharchives.8306 (`CC-BY-SA-4.0`).
+- **Published study (`ReferencesAndLinks`):** Hamann, A., & Carstengerdes, N. (2023). *Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement*. *Scientific Reports*, 13, 4738, https://doi.org/10.1038/s41598-023-31264-w (`PMC10036528`).
+
+## Licence and ethics status
+
+- **Licence recorded for this deposit:** `CC-BY-SA-4.0` (Creative Commons Attribution-ShareAlike 4.0 International, matching PsychArchives `10.23668/psycharchives.8306` and covering the converted BIDS-NIRS files and `derivatives/neuralreport/`; declared in `dataset_description.json`).
+- **Ethics approvals recorded in `dataset_description.json`:** `"The study was approved by the ethics commission of the German Psychological Society (DGPs)"` (quoted verbatim from Hamann & Carstengerdes, 2023, `10.1038/s41598-023-31264-w`).

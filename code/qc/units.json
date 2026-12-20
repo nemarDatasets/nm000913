@@ -1,0 +1,59 @@
+{
+ "id": "doi_10_23668_psycharchives_8306",
+ "qc_version": "qc-1",
+ "tree": "<workspace>",
+ "n_recordings": 31,
+ "n_read": 31,
+ "read_errors": [],
+ "by_type": {
+  "raw": {
+   "recordings": 31,
+   "verdict": "OK",
+   "verdict_counts": {
+    "OK": 31
+   },
+   "reasons": {},
+   "units_channels_tsv": {
+    "n/a": 1550
+   },
+   "units_snirf": {
+    "none": 1550
+   },
+   "median_channel_sd_p50": 0.00559056,
+   "median_channel_sd_range": [
+    0.000675997,
+    0.0155284
+   ],
+   "median_level_p50": 0.135625,
+   "magnitude_suggests": {},
+   "flag_examples": []
+  }
+ },
+ "sampling": {
+  "sfreq_sidecar": {
+   "10.1725": 31
+  },
+  "n_mismatch_gt1pct": 0,
+  "max_rel_err": 2e-06,
+  "time_unit": {
+   "s": 31
+  },
+  "n_time_not_increasing": 0,
+  "n_time_gaps": 0,
+  "n_duration_mismatch": 0,
+  "examples": []
+ },
+ "events": {
+  "recordings_with_events_tsv": 31,
+  "events_total": 526,
+  "n_nonnumeric_onset": 0,
+  "n_before_start": 0,
+  "n_after_end": 0,
+  "n_end_after_recording": 0,
+  "recordings_units_suspect": {},
+  "examples_outside": []
+ },
+ "problems": [],
+ "verdict": "OK",
+ "seconds": 12.6
+}

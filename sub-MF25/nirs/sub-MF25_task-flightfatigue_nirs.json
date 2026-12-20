@@ -1,0 +1,50 @@
+{
+  "TaskName": "flightfatigue",
+  "SamplingFrequency": 10.1725,
+  "NIRSChannelCount": 50,
+  "NIRSSourceOptodeCount": 8,
+  "NIRSDetectorOptodeCount": 15,
+  "RecordingDuration": 5650.02,
+  "RecordingType": "continuous",
+  "Manufacturer": "NIRx",
+  "ManufacturersModelName": "NIRSport2",
+  "FactsProvenance": {
+    "device": {
+      "Value": "NIRx NIRSport2 (Aurora software)",
+      "Confidence": "paper",
+      "Source": "Hamann & Carstengerdes 2023, Sci Rep 13:4738, doi:10.1038/s41598-023-31264-w (PMC10036528, Methods)",
+      "Quote": "Recording was performed at 10 Hz with a NIRSport2 with eight sources, seven detectors and eight short-distance channels, in the software Aurora 2021.9 (NIRx Medical Technologies LLC, Glen Head, NY, USA)."
+    },
+    "wavelengths": {
+      "Value": [
+        760.0,
+        850.0
+      ],
+      "Confidence": "stated",
+      "Source": "fNIRS_data.mat (variable raw_MF, 31 nirs.core.Data objects read with mat-io): probe.link type column of every object",
+      "Quote": "link: source 1 detector 1 type 760; source 1 detector 1 type 850; ... (50 rows, types 760.0 / 850.0 only, in all objects)",
+      "Note": "NIRSport2 nominal wavelengths 760 / 850 nm; the paper says \"dual-wavelength\" without the values"
+    },
+    "sampling_frequency": {
+      "Value": 10.1725,
+      "Confidence": "derived-from-data",
+      "Source": "fNIRS_data.mat (variable raw_MF, 31 nirs.core.Data objects read with mat-io): time vector of every object",
+      "Quote": "time step 0.098304 s (min 0.0983038, max 0.0983040) in all 31 objects -> 10.1725 Hz",
+      "Note": "paper: \"10 Hz\" (rounded)"
+    },
+    "channel_kinds": {
+      "Value": "raw CW light intensity (SNIRF dataType 1), 25 source-detector pairs x 760 / 850 nm (17 long-distance + 8 short-distance pairs), values as released (unit not stated)",
+      "Confidence": "derived-from-data",
+      "Source": "fNIRS_data.mat (variable raw_MF, 31 nirs.core.Data objects read with mat-io); Hamann & Carstengerdes 2023, Sci Rep 13:4738, doi:10.1038/s41598-023-31264-w (PMC10036528, Methods)",
+      "Quote": "probe.link types are wavelengths (760 / 850), no hbo / hbr rows; all values >= 0 (range 0 to 1.81), per-object, per-wavelength medians 0.005-0.44: raw intensities, not optical density (which is centred on 0 with negative values) || paper: \"The data was down-sampled to 4 Hz, converted from raw voltage to optical density, then to relative concentration of oxygenated and deoxygenated haemoglobin using the modified Beer-Lambert Law\"",
+      "Note": "the release variable is described by the authors as \"raw data including stimuli for all conditions\" (code record Pipeline_NIRS_AnalyzIR.m)"
+    },
+    "layout": {
+      "Value": "8 sources, 15 detector indices (1-7 long-distance detectors, 8-15 short-distance detectors, one per source), 25 pairs; optode positions from probe.optodes_registered (3-D, mm, Source-0001 18.1 96.5 14.3 mm = anchor AFp2), a template-head registration, not digitized",
+      "Confidence": "stated",
+      "Source": "fNIRS_data.mat (variable raw_MF, 31 nirs.core.Data objects read with mat-io): probe.link and probe.optodes_registered; Hamann & Carstengerdes 2023, Sci Rep 13:4738, doi:10.1038/s41598-023-31264-w (PMC10036528, Methods)",
+      "Quote": "link rows 1-1, 1-6, 1-8, 2-5, 2-6, 2-7, 2-9, 3-4, 3-6, 3-7, 3-10, 4-3, 4-4, 4-11, 5-2, 5-12, 6-1, 6-2, 6-3, 6-13, 7-2, 7-3, 7-14, 8-3, 8-15 (x 760 / 850) || Recording was performed at 10 Hz with a NIRSport2 with eight sources, seven detectors and eight short-distance channels, in the software Aurora 2021.9 (NIRx Medical Technologies LLC, Glen Head, NY, USA)."
+    }
+  },
+  "NIRSPlacementScheme": "montage between 10-20 positions, over frontal cortex (see README)"
+}

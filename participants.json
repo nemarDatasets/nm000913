@@ -1,0 +1,25 @@
+{
+  "participant_id": {
+    "Description": "BIDS subject label (source code kept when it is a plain code; otherwise replaced by p### to avoid identifying names)"
+  },
+  "age": {
+    "Description": "Age in years (release table behavioural_subjective.csv, column Alter; Codebook.txt: \"Alter - age (in years)\")",
+    "Units": "year"
+  },
+  "sex": {
+    "Description": "Gender as coded in the release table behavioural_subjective.csv (column Geschlecht; Codebook.txt: \"Geschlecht - gender (0 = female, 1 = male, 2 = other)\")",
+    "Levels": {
+      "0": "female",
+      "1": "male",
+      "2": "other"
+    }
+  },
+  "handedness": {
+    "Description": "Handedness as coded in the release table behavioural_subjective.csv (column Hand; Codebook.txt: \"Hand - handedness (0 = left, 1 = right, 2 = both)\")",
+    "Levels": {
+      "0": "left",
+      "1": "right",
+      "2": "both"
+    }
+  }
+}

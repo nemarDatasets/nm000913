@@ -1,0 +1,23 @@
+{
+  "Name": "fnirs-montage: optode and channel positions of nm000913 in fsaverage space",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "geomd0 (fNIRS geometry lane)",
+      "Version": "geomd0_v4",
+      "Description": "Optode and channel positions read from the SNIRF probe of each recording and mapped to fsaverage MRI coordinates by provenance tier (T1 reported MNI/Talairach, T2 landmark head frame registered to fsaverage, T3 10-05 labels at template positions, T4/T5 heuristic fits); see README.md. Raw files unchanged.",
+      "CodeManifestSHA256": "0ea1acebeb08380de4b0a42187fceec2746c5332df885b4934eab0c12791babd"
+    }
+  ],
+  "DatasetLinks": {
+    "raw": "../../"
+  },
+  "SourceDatasets": [
+    {
+      "URL": "bids:raw:",
+      "Version": "eab4e3643196a48e9bbf88347364856b998eb4d6"
+    }
+  ],
+  "HowToAcknowledge": "Cite the source dataset (see ../../dataset_description.json)."
+}
