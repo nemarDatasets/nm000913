@@ -14,7 +14,7 @@ from collections import Counter
 
 from . import bids_writer as bw
 
-CONVERTER_URL = 'https://github.com/bruAristimunha/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids'
+CONVERTER_URL = 'https://github.com/nemarDatasets/nm000913/tree/main/code/conversion/scripts/fnirs_bids'
 SPDX_OK = re.compile(r'^(CC0-1\.0|CC-BY(-NC)?(-SA|-ND)?-\d\.\d|MIT|GPL-\d\.\d(-only|-or-later)?|Apache-2\.0|ODbL-1\.0|'
                      r'etalab-2\.0|BSD-[23]-Clause|PDDL-1\.0|ODC-By-1\.0)$')
 SPDX_FIX = {'GPL-3.0': 'GPL-3.0-only', 'GPL-2.0': 'GPL-2.0-only'}
@@ -138,7 +138,7 @@ def description(row, plan, commit, cfg, src_dd=None):
         'License': cfg.get('license') or licence(row),
         'Authors': authors or ['n/a'],
         'ReferencesAndLinks': refs,
-        'GeneratedBy': [{'Name': 'fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)',
+        'GeneratedBy': [{'Name': 'fnirs_bids converter (scripts/fnirs_bids)',
                          'Version': commit, 'CodeURL': CONVERTER_URL,
                          'Description': 'Conversion of the public release to BIDS-NIRS for a NEMAR BIDS deposit'}],
         'SourceDatasets': [{k: v for k, v in (('DOI', (doi_url(sdoi) or '').replace('https://doi.org/', 'doi:') or None),
@@ -467,7 +467,7 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
         L.append(f"- Publication year: {row['publication_year']}")
     lic = cfg.get('license') or row.get('licence') or 'unknown'
     L.append(f"- Licence stated by the source: {lic}" + (f" ({row['licence_url']})" if _v(row, 'licence_url') else '')
-             + ('' if known(lic) else ' (no licence stated; private copy, not for redistribution)'))
+             + ('' if known(lic) else ' (no licence stated; reuse terms require confirmation)'))
     if not cfg.get('license') and (lic == 'custom' or (known(lic) and licence(row) == 'LicenseRef-source-terms')):
         L.append('- The source uses its own terms (not an SPDX licence); dataset_description.json therefore says '
                  'LicenseRef-source-terms. Read the terms at the source before any reuse.')
@@ -665,7 +665,7 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
              + '), and by counting events independently in the source.')
     nm = sum(1 for r in report['recordings'] if r.get('ok') and r.get('mne_ok'))
     L.append(f"- {nm} of {report['n_ok']} converted files open with mne.io.read_raw_snirf (MNE-Python).")
-    L.append('- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and '
+    L.append('- Original files are not included in this BIDS tree (they keep acquisition dates and '
              'source folder names that this copy removes); they remain available from the source repository.')
     notes = sorted({n for r in report['recordings'] for n in (r.get('notes') or [])})
     if notes:

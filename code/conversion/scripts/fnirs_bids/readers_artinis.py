@@ -1,6 +1,6 @@
 """Artinis OxySoft .oxy3 / .oxy4 / .oxy5 recordings into the Recording model (no OxySoft, no MATLAB p-code).
 
-Layout read from the files themselves (5 Nov 2026, lane facts/fr; byte evidence in R6/facts/fr/FORMAT.md):
+Layout is read directly from each recording file; the parser does not depend on a machine-specific layout note:
 
 * bytes 0-3: magic ``OXY3`` / ``OXY4`` / ``OXY5``; uint32 LE at byte 8 = header length H.
 * oxy3: header = UTF-16-LE XML at byte 20 (H bytes); then data blocks ``uint64 length, uint64 block type`` + raw

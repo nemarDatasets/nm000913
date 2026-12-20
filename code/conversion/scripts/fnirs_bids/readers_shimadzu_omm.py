@@ -1,9 +1,8 @@
 """Shimadzu LABNIRS .OMM binary recordings into the Recording model (no Shimadzu software).
 
-Layout read from the files themselves (5 Nov 2026, lane facts/fr, doi:10.60600/yu/yd0kxw; evidence in
-R6/facts/fr/FORMAT.md). Big-endian throughout.
+Layout is read directly from each recording file. Big-endian throughout.
 
-* header: strings with uint32 length prefixes (file name, probe .inf file, C:\\fNIRS\\... folders, start date
+* header: strings with uint32 length prefixes (file name, probe file, acquisition folders, start date
   'YYYY/MM/DD hh:mm:ss', subject ID twice); a table ``uint32 3, uint32 n_emitters`` followed by 3 x n_emitters
   float64 = the measured wavelength of each emitter at each of the three wavelengths (nm); padding with 0x20
   (space) fill up to the data block.

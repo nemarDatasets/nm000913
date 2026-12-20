@@ -2,9 +2,9 @@
 
 ## Overview
 
-BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the `31`-participant simulated-flight fNIRS recordings from the PsychArchives data deposit (`https://doi.org/10.23668/psycharchives.8306`, `CC-BY-SA-4.0`), accompanying the published *Scientific Reports* study (`https://doi.org/10.1038/s41598-023-31264-w`).
+BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `31` subjects and `31` SNIRF recordings from the PsychArchives data deposit (`https://doi.org/10.23668/psycharchives.8306`, `CC-BY-SA-4.0`), accompanying the published *Scientific Reports* study (`https://doi.org/10.1038/s41598-023-31264-w`). Each recording has `50` channels (`25` source-detector pairs) sampled at `10.1725 Hz`.
 
-- **Cohort and recordings (`31` of `31` participants, `31` SNIRF recordings, `49.79` hours):** Converts all `31` participant fNIRS recordings from the upstream `fNIRS_data.mat` (`raw_MF`, `31` `nirs.core.Data` objects acquired on a NIRx NIRSport2 at `10.1725 Hz`, rounded to `10 Hz` in the paper). Each SNIRF file preserves all `50` continuous-wave light-intensity channels (`NIRSCWAMPLITUDE`, `units: n/a`), corresponding to `25` source-detector pairs (`8` sources and `15` detector indices: `17` long-distance pairs across detectors `1–7` plus `8` short-distance pairs across detectors `8–15`) measured at `760.0` nm and `850.0` nm.
+- **Cohort and recordings (`31` of `31` participants, `31` SNIRF recordings, `49.79` hours):** Converts all `31` participant fNIRS recordings from the upstream MATLAB release (`raw_MF`, `31` `nirs.core.Data` objects acquired on a NIRx NIRSport2 at `10.1725 Hz`, rounded to `10 Hz` in the paper). Each SNIRF file preserves all `50` continuous-wave light-intensity channels (`NIRSCWAMPLITUDE`, `units: n/a`), corresponding to `25` source-detector pairs (`8` sources and `15` detector indices: `17` long-distance pairs across detectors `1–7` plus `8` short-distance pairs across detectors `8–15`) measured at `760.0` nm and `850.0` nm.
 - **Omitted upstream files:** Companion EEG recordings, behavioural/questionnaire tables (`behavioural_subjective.csv`, SPSS `.sav`), and raw MATLAB container files from the upstream PsychArchives deposit are not included in this BIDS-NIRS repository and remain available at `https://doi.org/10.23668/psycharchives.8306`.
 
 ## Directory layout
@@ -12,10 +12,14 @@ BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the `31`-
 - `sub-MF22/` .. `sub-MF53/` (`31` subjects; `sub-MF38` is absent in the upstream deposit): Each subject directory contains `nirs/` with `*_task-flightfatigue_nirs.snirf`, `*_task-flightfatigue_nirs.json`, `*_task-flightfatigue_channels.tsv`, `*_task-flightfatigue_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
 - `participants.tsv` and `participants.json`: Participant demographics (`age`, `sex`, `handedness`) for all `31` subjects.
 - `task-flightfatigue_events.json`: Event column descriptions and `trial_type` levels (`start` and experimental blocks `b1`–`b16`).
-- `derivatives/fnirs-montage/`: Optode montage tables and QA summaries.
-- `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`31 / 31` recordings loaded, `0` bad channels).
-- `code/`: Conversion scripts, processing pipeline, QC outputs, and provenance (`facts.json`, `summary.json`).
-- `dataset_description.json`, `CHANGES`, `README.md`: Root BIDS metadata.
+- `derivatives/fnirs-montage/`: Optode montage tables and QA summaries, including `montages/` and one `nirs/` directory for each subject.
+- `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`dataset_description.json`, `README.md`, `report.html`, and `summary.json`; `31 / 31` recordings loaded, `0` bad channels).
+- `code/`: Conversion scripts under `conversion/`, processing pipeline under `processing/`, QC outputs under `qc/`, and provenance files `facts.json` and `summary.json`.
+- `LICENSE`: Official NEMAR `CC-BY-SA-4.0` legal text.
+- `dataset_description.json`, `CHANGES`, `README.md`: Root BIDS metadata and release notes.
+- Repository support files: `.bidsignore`, `.gitattributes`, `.gitignore`, and `.nemar/metadata.json`; `.github/workflows/` contains repository automation.
+
+The root contains exactly `31` subject directories (`sub-MF22/` through `sub-MF53/`, with `sub-MF38/` absent) and the directories `code/`, `derivatives/`, `.nemar/`, and `.github/`; no `sourcedata/` directory is present. Every subject directory contains only its `nirs/` directory and the six recording sidecars listed above.
 
 ## Known issues
 
