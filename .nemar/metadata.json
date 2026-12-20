@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)",
-  "description": "A BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing simulated flights, collected to assess the development of mental fatigue. Data were acquired on a NIRx NIRSport2 with 8 sources and long- and short-distance detectors at 760 and 850 nm, and are stored as SNIRF files with events marking experimental blocks. The dataset converts the upstream PsychArchives deposit and accompanies a published Scientific Reports study. The companion EEG recordings and the behavioural/questionnaire data from the upstream deposit are not included in this BIDS-NIRS dataset.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRSport2 at approximately 10.17 Hz. Each recording has 50 continuous-wave amplitude channels, covering 25 source-detector pairs (17 long-distance and 8 short-distance) at 760 and 850 nm, during a simulated flight task with 16 experimental blocks.",
+  "description": "A BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing a simulated flight task designed to induce mental fatigue (Hamann & Carstengerdes, 2023). Recordings were acquired with a NIRx NIRSport2 at about 10 Hz, using 25 source-detector pairs (long and short distance) at 760 and 850 nm. The data derive from a PsychArchives deposit (Hamann, 2022) accompanying the Scientific Reports study by Anneke Hamann and Nils Carstengerdes on the development of mental fatigue with concurrent EEG-fNIRS measurement. The companion EEG recordings are not included in this dataset.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRSport2 at 10.1725 Hz using 8 sources and 15 detector indices (17 long-distance and 8 short-distance pairs, 50 channels) at 760 and 850 nm. Participants performed simulated flights across experimental blocks b1-b16. The data were converted from MATLAB nirs.core.Data objects to SNIRF/BIDS-NIRS.",
   "license": "CC-BY-SA-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -20,19 +20,15 @@
       "term": "flight simulation"
     },
     {
-      "term": "SNIRF"
-    },
-    {
-      "term": "short-distance channels"
-    },
-    {
       "term": "aviation"
     },
     {
-      "term": "near-infrared spectroscopy"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
     },
     {
-      "term": "cognitive fatigue"
+      "term": "Mental Fatigue",
+      "subject_scheme": "MeSH"
     }
   ],
   "related_identifiers": [
@@ -81,5 +77,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "05f21c7dbb931ba198ef45852027c5dd1fa018da7fde9f564cff7dbf0f568168"
+  "source_hash": "593da0138ac8a342ef6c06ba27127622c7e3782a4d9fc733f4e81e9e82437e09"
 }
