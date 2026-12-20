@@ -1,7 +1,7 @@
 """Review packet for one converted dataset (input to the per-dataset code review) + lane status snapshot.
 
 Usage: python -m fnirs_bids.packet <R6> [--loop SECONDS --until EPOCH]
-For every R6/work/<id> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
+For every R6<PATH_TO_DATA> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
 gate report, writes R6/reviews/packets/<id>.md. Always rewrites R6/status_snapshot.tsv (id, state, subjects, hours,
 files, bytes, validator errors, privacy findings, roundtrip ok/n, review verdict, nemar id).
 """
