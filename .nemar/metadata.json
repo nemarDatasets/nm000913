@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement",
-  "description": "Simultaneous fNIRS recordings from 31 participants performing simulated flights, collected to assess the development of mental fatigue over time. Data were acquired with a NIRx NIRSport2 using 25 source-detector pairs, including short-distance channels, at 760 and 850 nm. The original study also collected concurrent EEG, but the EEG recordings are not included in this dataset; only the fNIRS data are provided. This BIDS-NIRS conversion includes the SNIRF recordings, a montage derivative, and a quality-control report.",
-  "methods_description": "Continuous-wave fNIRS was recorded with a NIRx NIRSport2 at about 10.17 Hz. The 50 channels cover 25 source-detector pairs: 17 long-distance and 8 short-distance. Wavelengths were 760 and 850 nm. The recordings were taken during simulated flights. The original study also collected concurrent EEG, which is not part of this BIDS-NIRS dataset.",
+  "title": "Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)",
+  "description": "A BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing a simulated flight task designed to induce mental fatigue. Data were acquired on a NIRx NIRSport2 at 760 and 850 nm with long- and short-distance channels, and are stored as SNIRF files with events marking the experimental blocks. The dataset accompanies a study of how mental fatigue develops during simulated flights, measured with concurrent EEG-fNIRS.",
+  "methods_description": "fNIRS was recorded on a NIRx NIRSport2 at about 10.17 Hz with 8 sources and 15 detector indices (17 long-distance and 8 short-distance source-detector pairs) at 760 and 850 nm. Participants performed a simulated flight task organised in blocks b1-b16.",
   "license": "CC-BY-SA-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -20,15 +20,13 @@
       "term": "flight simulation"
     },
     {
-      "term": "short-distance channels"
+      "term": "EEG-fNIRS"
     },
     {
-      "term": "simulated flights"
+      "term": "aviation"
     },
     {
-      "term": "Mental Fatigue",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D005222"
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -77,5 +75,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "b1fcbed32248f12080b9854e1d4eeeb3d7b3459d073a66cafbcd16268228feb4"
+  "source_hash": "6bab0beb1db3d3f16ee78fcc3ce19859a0ee13268b034c315deb7154cc7f91ff"
 }
