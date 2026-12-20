@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)",
-  "description": "A BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing a simulated flight task designed to induce mental fatigue. Data were acquired on a NIRx NIRSport2 at 760 and 850 nm with long- and short-distance channels, and are stored as SNIRF files with events marking the experimental blocks. The dataset accompanies a study of how mental fatigue develops during simulated flights, measured with concurrent EEG-fNIRS.",
-  "methods_description": "fNIRS was recorded on a NIRx NIRSport2 at about 10.17 Hz with 8 sources and 15 detector indices (17 long-distance and 8 short-distance source-detector pairs) at 760 and 850 nm. Participants performed a simulated flight task organised in blocks b1-b16.",
+  "description": "A BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing simulated flights, collected to assess the development of mental fatigue. Data were acquired on a NIRx NIRSport2 with 8 sources and long- and short-distance detectors at 760 and 850 nm, and are stored as SNIRF files with events marking experimental blocks. The dataset converts the upstream PsychArchives deposit and accompanies a published Scientific Reports study. The companion EEG recordings and the behavioural/questionnaire data from the upstream deposit are not included in this BIDS-NIRS dataset.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRSport2 at approximately 10.17 Hz. Each recording has 50 continuous-wave amplitude channels, covering 25 source-detector pairs (17 long-distance and 8 short-distance) at 760 and 850 nm, during a simulated flight task with 16 experimental blocks.",
   "license": "CC-BY-SA-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -20,13 +20,19 @@
       "term": "flight simulation"
     },
     {
-      "term": "EEG-fNIRS"
+      "term": "SNIRF"
+    },
+    {
+      "term": "short-distance channels"
     },
     {
       "term": "aviation"
     },
     {
-      "term": "SNIRF"
+      "term": "near-infrared spectroscopy"
+    },
+    {
+      "term": "cognitive fatigue"
     }
   ],
   "related_identifiers": [
@@ -75,5 +81,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "6bab0beb1db3d3f16ee78fcc3ce19859a0ee13268b034c315deb7154cc7f91ff"
+  "source_hash": "05f21c7dbb931ba198ef45852027c5dd1fa018da7fde9f564cff7dbf0f568168"
 }
