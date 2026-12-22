@@ -14,12 +14,11 @@ BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `31` subj
 - `task-flightfatigue_events.json`: Event column descriptions and `trial_type` levels (`start` and experimental blocks `b1`–`b16`).
 - `derivatives/fnirs-montage/`: Optode montage tables and QA summaries, including `montages/` and one `nirs/` directory for each subject.
 - `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`dataset_description.json`, `README.md`, `report.html`, and `summary.json`; `31 / 31` recordings loaded, `0` bad channels).
-- `code/`: Conversion scripts under `conversion/`, processing pipeline under `processing/`, QC outputs under `qc/`, and provenance files `facts.json` and `summary.json`.
 - `LICENSE`: Official NEMAR `CC-BY-SA-4.0` legal text.
 - `dataset_description.json`, `CHANGES`, `README.md`: Root BIDS metadata and release notes.
 - Repository support files: `.bidsignore`, `.gitattributes`, `.gitignore`, and `.nemar/metadata.json`; `.github/workflows/` contains repository automation.
 
-The root contains exactly `31` subject directories (`sub-MF22/` through `sub-MF53/`, with `sub-MF38/` absent) and the directories `code/`, `derivatives/`, `.nemar/`, and `.github/`; no `sourcedata/` directory is present. Every subject directory contains only its `nirs/` directory and the six recording sidecars listed above.
+The root contains exactly `31` subject directories (`sub-MF22/` through `sub-MF53/`, with `sub-MF38/` absent) and the directories `derivatives/`, `.nemar/`, and `.github/`; no `sourcedata/` directory is present. Every subject directory contains only its `nirs/` directory and the six recording sidecars listed above.
 
 ## Known issues
 

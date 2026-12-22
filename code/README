@@ -1,4 +1,0 @@
-# Conversion and verification utilities
-
-- `conversion/`: BIDS conversion scripts and configuration.
-- `summary.json`: participant, recording, and duration summary.

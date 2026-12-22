@@ -14,7 +14,6 @@
     {
       "Name": "fnirs_bids converter (scripts/fnirs_bids)",
       "Version": "b37f7e9b17",
-      "CodeURL": "https://github.com/nemarDatasets/nm000913/tree/main/code/conversion/scripts/fnirs_bids",
       "Description": "Conversion of the public release to BIDS-NIRS"
     }
   ],
@@ -32,5 +31,5 @@
   "Funding": [
     "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)"
   ],
-  "Version": "1.0.22"
+  "Version": "1.0.23"
 }

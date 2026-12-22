@@ -4,8 +4,8 @@
   "DatasetType": "derivative",
   "GeneratedBy": [
     {
-      "Name": "montage-projection (fNIRS geometry lane)",
-      "Version": "geomd0_v4",
+      "Name": "montage-projection",
+      "Version": "4",
       "Description": "Optode and channel positions read from the SNIRF probe of each recording and mapped to fsaverage MRI coordinates by provenance tier (T1 reported MNI/Talairach, T2 landmark head frame registered to fsaverage, T3 10-05 labels at template positions, T4/T5 heuristic fits); see README.md. Raw files unchanged.",
       "CodeManifestSHA256": "0ea1acebeb08380de4b0a42187fceec2746c5332df885b4934eab0c12791babd"
     }
