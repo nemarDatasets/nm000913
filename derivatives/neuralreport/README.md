@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement`.
+Automated signal quality and feasibility summary for `Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)`.
 
 - **QC Status**: PASSED
 - **Modality**: FNIRS
