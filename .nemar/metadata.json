@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)",
-  "description": "A BIDS-NIRS conversion of fNIRS recordings from 31 participants performing simulated flights, collected to assess the development of mental fatigue. Recordings were acquired with a NIRx NIRSport2 (50 continuous-wave channels, 25 source-detector pairs including short-distance channels, 760 and 850 nm) at about 10.17 Hz. The data derive from a PsychArchives deposit that also contained concurrent EEG and behavioural data, which are not included here.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRSport2 at 10.1725 Hz using 8 sources and 15 detector indices. These gave 17 long-distance and 8 short-distance source-detector pairs, measured at 760 and 850 nm, during a simulated flight task with experimental blocks b1-b16.",
+  "description": "This dataset provides a BIDS-NIRS conversion of continuous-wave fNIRS recordings from 31 participants performing a roughly 90-minute simulated A321 cruise flight. The task combined altitude monitoring with an adapted auditory 1-back heading task across 16 blocks, inducing mental fatigue through time on task. Recordings were acquired with a NIRx NIRSport2 (760 and 850 nm, 25 source-detector pairs including 8 short-distance channels) at about 10 Hz.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRSport2 at 10.17 Hz using 8 sources and 15 detector indices (17 long-distance and 8 short-distance pairs) at 760 and 850 nm. Participants with no flying experience completed 16 blocks of about three minutes in an X-Plane 11 A321 cockpit simulator. Each block combined altitude monitoring with an adapted auditory 1-back heading task, followed by fatigue (F-ISA) and workload (ISA) ratings and a two-minute break.",
   "license": "CC-BY-SA-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -14,25 +14,19 @@
       "term": "fNIRS"
     },
     {
-      "term": "functional near-infrared spectroscopy"
-    },
-    {
       "term": "mental fatigue"
     },
     {
       "term": "flight simulation"
     },
     {
+      "term": "time on task"
+    },
+    {
+      "term": "workload"
+    },
+    {
       "term": "short-distance channels"
-    },
-    {
-      "term": "aviation"
-    },
-    {
-      "term": "EEG-fNIRS"
-    },
-    {
-      "term": "cognitive workload"
     }
   ],
   "related_identifiers": [
@@ -78,5 +72,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "8c053457e2a69226ed853e8095ad314075b8e96c01944f97b8529de0acefbaa1"
+  "source_hash": "4215d69c5effc46314b60cb8d77e8573791a9042471edb0189b908179809fe9d"
 }
