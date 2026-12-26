@@ -1,6 +1,6 @@
 {
   "participant_id": {
-    "Description": "BIDS subject label (source code kept when it is a plain code; otherwise replaced by p### to avoid identifying names)"
+    "Description": "BIDS subject label (sub- followed by the participant code used in the upstream release)"
   },
   "age": {
     "Description": "Age in years (release table behavioural_subjective.csv, column Alter; Codebook.txt: \"Alter - age (in years)\")",

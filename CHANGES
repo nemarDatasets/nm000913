@@ -1,3 +1,7 @@
+1.0.24	2026-12-26
+  - README: added a description of the simulated-flight experiment, what the events mark, and usage notes.
+  - Clarified the participant_id description and removed a script path from GeneratedBy; recordings unchanged.
+
 1.0.23	2026-12-22
   - Removed the code/ folder (converter sources and working files that carried internal project notes) and its references; recordings unchanged.
   - Removed internal wording from the montage derivative and the NeuralReport summary.

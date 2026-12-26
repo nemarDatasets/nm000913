@@ -9,6 +9,19 @@ BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `31` subj
 - **Cohort and recordings (`31` of `31` participants, `31` SNIRF recordings, `49.79` hours):** Converts all `31` participant fNIRS recordings from the upstream MATLAB release (`raw_MF`, `31` `nirs.core.Data` objects acquired on a NIRx NIRSport2 at `10.17 Hz` (`10.1725 Hz` in sidecars), rounded to `10 Hz` in the paper). Each SNIRF file preserves all `50` continuous-wave light-intensity channels (`NIRSCWAMPLITUDE`, `units: n/a`), corresponding to `25` source-detector pairs (`8` sources and `15` detector indices: `17` long-distance pairs across detectors `1–7` plus `8` short-distance pairs across detectors `8–15`) measured at `760.0` nm and `850.0` nm.
 - **Omitted upstream files:** Companion EEG recordings, behavioural/questionnaire tables (`behavioural_subjective.csv`, SPSS `.sav`), and raw MATLAB container files from the upstream PsychArchives deposit are not included in this BIDS-NIRS repository and remain available at `https://doi.org/10.23668/psycharchives.8306`.
 
+## Experiment
+
+The study induced mental fatigue through time on task (within-subject design) in a simulated cruise flight of about 90 minutes on an A321 cockpit simulator (X-Plane 11) at DLR Braunschweig. It had 16 blocks (`b1`–`b16`) of about three minutes each. In every block participants ran two parallel tasks of constant difficulty:
+
+- **Monitoring:** watch the altitude on the primary flight display and correct a deviation of 40 ft or more with the vertical speed dial (one deviation per block).
+- **Adapted 1-back:** on each auditory heading command, set on the heading dial the heading given one command earlier (eight commands per block).
+
+Verbal fatigue (F-ISA) and workload (ISA) ratings followed each block, then a two-minute break. Participants (no flying experience, right-handed) gave written informed consent. The events files mark the experiment start and each block; they do not mark individual heading commands, altitude deviations, responses or ratings.
+
+## Usage notes
+
+Signals are raw continuous-wave intensities; convert them to optical density and haemoglobin concentration before analysis (for example with MNE-Python `mne.io.read_raw_snirf` and `mne.preprocessing.nirs`). The short-distance pairs (detectors `8–15`) can be used as nuisance regressors for superficial physiology, as the published analysis did.
+
 ## Directory layout
 
 - `sub-MF22/` .. `sub-MF53/` (`31` subjects; `sub-MF38` is absent in the upstream deposit): Each subject directory contains `nirs/` with `*_task-flightfatigue_nirs.snirf`, `*_task-flightfatigue_nirs.json`, `*_task-flightfatigue_channels.tsv`, `*_task-flightfatigue_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
